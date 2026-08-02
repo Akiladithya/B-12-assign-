@@ -27,9 +27,10 @@ htmlcov/
 # mypy / type checkers
 .mypy_cache/
 .dmypy.json
+dmypy.json
 
 # ============================================================
-# Environment & Secrets
+# Environment & Secrets  ← NEVER commit these
 # ============================================================
 .env
 .env.local
@@ -38,25 +39,60 @@ htmlcov/
 *.key
 
 # ============================================================
-# Databases & Local Storage
+# Databases & Local Storage  (can be huge)
 # ============================================================
 *.db
 *.sqlite
 *.sqlite3
-
-# ChromaDB local vector store
-chroma_local/
-
-# Temporary transcripts / uploads
-backend/temp_transcripts/
+lenny_local.db
+lenny_shard_*.db
 
 # ============================================================
-# Node / Frontend
+# ChromaDB vector store  ← 4-5 GB of binary data
+# ============================================================
+chroma_local/
+
+# Pickle / binary ML artifacts
+*.pickle
+*.pkl
+*.bin
+*.onnx
+*.pt
+*.pth
+
+# ============================================================
+# Temporary / runtime files
+# ============================================================
+backend/temp_transcripts/
+*.tmp
+*.bak
+
+# ============================================================
+# Node / Frontend  ← node_modules alone can be 500 MB+
 # ============================================================
 node_modules/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+frontend/node_modules/.vite/
+
+# ============================================================
+# Large media / binary assets
+# ============================================================
+*.mp4
+*.mp3
+*.mov
+*.avi
+*.mkv
+*.wav
+*.flac
+*.zip
+*.tar
+*.tar.gz
+*.tar.bz2
+*.rar
+*.7z
+*.iso
 
 # ============================================================
 # OS & Editor
@@ -69,17 +105,10 @@ desktop.ini
 .vscode/
 *.swp
 *.swo
-
-# ============================================================
-# Large / Binary files
-# ============================================================
-*.mp4
-*.mp3
-*.mov
-*.zip
-*.tar.gz
+*~
 
 # ============================================================
 # Docker (keep docker-compose.yml tracked, ignore overrides)
 # ============================================================
 docker-compose.override.yml
+docker-compose.local.yml
